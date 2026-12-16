@@ -28,3 +28,8 @@ Numeric and scheduling tests can be run with
 ```bash
 python -m pytest -q tests/test_bf16_compact_wgrad.py
 ```
+
+The compact entry point uses explicit device row offsets and a caller-provided
+BF16 overwrite destination. The padded `k_grouped_bf16_gemm_tn_contiguous`
+entry point is available for FP32 accumulation. Keeping separate entry points
+lets callers select the required output precision and layout explicitly.

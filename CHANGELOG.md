@@ -6,6 +6,8 @@ DeepGEMM-for-sail maintains its release identifiers independently of the upstrea
 
 ## unreleased
 
+- **M890 compact BF16 wgrad** writes BF16 weight gradients directly from unpadded expert rows. See the [API contract](docs/api/bf16_compact_wgrad.md).
+
 ### Changed
 
 - **M890 FP4 AVG output**: non-paged and paged H4/H8 AVG now return BF16 only.

@@ -203,6 +203,8 @@ The grouped GEMMs above group tokens along the M axis while N and K stay fixed. 
 
 For more information, please refer to the `k_grouped_bf16_gemm_tn_contiguous` function documentation.
 
+For compact expert rows and BF16 overwrite output on M890, use `k_grouped_bf16_wgrad`. See the [compact BF16 wgrad calling contract](docs/api/bf16_compact_wgrad.md).
+
 #### Fused MoE (with implicit permute)
 
 Unlike the standalone grouped GEMM layouts above (which expect tokens to already be routed and grouped per expert), the fused MoE path takes raw MoE routing results (`topk_ids`) and fuses the token permutation, per-expert block alignment, and grouped GEMM into a single flow. The "with implicit permute" naming distinguishes it from a plain grouped MoE GEMM: the permutation from token order to expert-grouped order is computed and applied inside these kernels, so no separate gather/scatter step is required.
