@@ -7,8 +7,8 @@
 // (lbo/sbo as actlize's PPU0015_TSM_LD_SWZL with Trans=true: A lbo=row_stride, sbo=1; B lbo=1, sbo=row_stride).
 // Warp tiles are 64x64, so each warp's M (N) range is exactly one sub-tile.
 #include <cstdint>
-#include "cutlass/bfloat16.h"
-#include "cutlass/arch/memory_ppu.h"
+#include <cutlass/bfloat16.h>
+#include <cutlass/arch/memory_ppu.h>
 #include <deep_gemm/cute_free/arch/ppu_common.cuh>
 #include <deep_gemm/cute_free/arch/ppu_tc02_copy.cuh>
 #include <deep_gemm/cute_free/mma/mma_atom.cuh>
