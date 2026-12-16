@@ -21,6 +21,7 @@
 #include "../jit_kernels/impls/m_grouped_fp4_gemm.hpp"
 #include "../jit_kernels/impls/fused_moe_gemm.hpp"
 #include "../jit_kernels/impls/k_grouped_bf16_gemm.hpp"
+#include "../jit_kernels/impls/bf16_compact_wgrad.hpp"
 #include "../jit_kernels/impls/moe_align.hpp"
 #include "../jit_kernels/impls/m_grouped_w4a16_gemm.hpp"
 #include "../jit_kernels/impls/m_grouped_w4a8_gemm.hpp"
@@ -2111,6 +2112,9 @@ static void register_apis(pybind11::module_& m) {
     m.def("bf16xfp32_gemm_nt", &bf16xfp32_gemm_nt, py::arg("x"), py::arg("w_high"),
           py::arg("w_low"), py::arg("scale"), py::arg("use_fp32_output") = false,
           py::arg("configs") = std::nullopt);
+    m.def("k_grouped_bf16_wgrad", &k_grouped_bf16_wgrad,
+          py::arg("dy"), py::arg("x"), py::arg("out"), py::arg("offsets"),
+          py::arg("expert_order") = std::nullopt, py::arg("schedule") = std::nullopt);
     m.def("k_grouped_bf16_gemm_tn_contiguous", &k_grouped_bf16_gemm_tn_contiguous,
           py::arg("a"), py::arg("b"), py::arg("d"), py::arg("ks_cpu"), py::arg("grouped_layout"),
           py::arg("c") = std::nullopt, py::arg("compiled_dims") = "mn", py::arg("use_psum_layout") = false,
